@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I have something for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ✏️ EDIT THE COLORS HERE
+   --pink = background, --cream = the letter paper, --note = text color on the letter */
+:root{--pink:#d46e8c;--olive:#667a2c;--cream:#fff7ee;--ink:#fff;--note:#8a2b4d;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pink:#b4577a;--cream:#f6e8dc}}
+:root[data-theme="dark"]{--pink:#b4577a;--cream:#f6e8dc}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--pink);color:var(--ink);font-family:"Gaegu","Comic Sans MS",cursive;font-size:1.25rem;overflow:hidden}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;padding:1.5rem 1rem}
+h1{font:400 clamp(2rem,7vw,3.2rem)/1.1 "Lora",serif;letter-spacing:.04em;margin:0;transition:opacity .6s}
+h1 small{display:block;font:italic 700 1.6rem "Gaegu",cursive;letter-spacing:0;margin-top:.4rem}
+.stage{position:relative;width:min(300px,78vw);aspect-ratio:3/2;margin-top:6rem}
+.env{position:absolute;inset:0;transform:rotate(-6deg);cursor:pointer;border:0;background:none;padding:0;perspective:800px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.22));transition:transform .4s}
+.env:hover{transform:rotate(-4deg) scale(1.03)}
+.env.open{cursor:default;transform:rotate(-3deg)}
+.env span{position:absolute}
+.back{inset:0;background:#6a7f2e}
+.l{inset:0;background:#73893a;clip-path:polygon(0 0,52% 52%,0 100%)}
+.r{inset:0;background:#5e7226;clip-path:polygon(100% 0,48% 52%,100% 100%)}
+.b{inset:0;background:#6f8434;clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.flap{left:0;right:0;top:0;height:60%;background:#7b9139;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+.env.open .flap{transform:rotateX(180deg)}
+.letter{position:absolute;left:50%;top:50%;z-index:10;width:min(340px,88vw);min-height:220px;display:grid;place-items:center;text-align:center;padding:1.2rem;background:var(--cream);border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.3);color:var(--note);font:700 clamp(1.9rem,8vw,2.4rem)/1.15 "Gaegu",cursive;background-image:repeating-linear-gradient(transparent 0 33px,rgba(212,110,140,.2) 33px 34px);transform:translate(-50%,-50%) scale(.2) rotate(-10deg);opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.letter.show{transform:translate(-50%,-50%) scale(1) rotate(-2deg);opacity:1}
+.letter em{font-style:normal;display:block;font-size:2rem;margin-top:.4rem}
+.seal{left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#e0577f;border:3px solid #f58aa8;display:grid;place-items:center;color:var(--cream);font-size:1.3rem;z-index:3;transition:opacity .3s}
+.env.open .seal{opacity:0}
+.hint{font-size:1.05rem;transition:opacity .4s}
+.done h1,.done .hint{opacity:0}
+.heart{position:fixed;bottom:-30px;pointer-events:none;color:#ffd1de;animation:up linear forwards;z-index:5}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.mus{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:0;background:#2f3a14;color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.3);display:none}
+.mus.show{display:block}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="m">
+  <!-- ✏️ EDIT THE TITLE ON TOP OF THE ENVELOPE -->
+  <h1>i have something<small>for you.</small></h1>
+  <div class="stage">
+    <button class="env" id="env" aria-label="Open the envelope">
+      <span class="back"></span>
+      <span class="l"></span><span class="r"></span><span class="b"></span>
+      <span class="flap"></span><span class="seal">♥</span>
+    </button>
+    <!-- ✏️ EDIT YOUR MESSAGE HERE (use <br> for a new line) -->
+    <div class="letter" id="letter"><div>I love you so much<br>babyyyu dianaaaa ko!!!<em>♥</em></div></div>
+  </div>
+  <!-- ✏️ EDIT THE SMALL HINT TEXT -->
+  <div class="hint" id="hint">tap the envelope to open ↑</div>
+</main>
+<button class="mus" id="mus" aria-label="Pause music">❚❚</button>
+<!-- 🎵 THE SONG: put your own mp3 in the same folder and change the file name below -->
+<audio id="au" loop preload="auto" src="song.mp3"></audio>
+<script>
+const au=document.getElementById("au"),env=document.getElementById("env"),mus=document.getElementById("mus");
+function hearts(n=18){
+  for(let i=0;i<n;i++){
+    const h=document.createElement("div");h.className="heart";h.textContent="♥";
+    h.style.left=Math.random()*100+"vw";h.style.fontSize=(14+Math.random()*22)+"px";
+    h.style.animationDuration=(3+Math.random()*3)+"s";h.style.animationDelay=(Math.random()*1.2)+"s";
+    document.body.appendChild(h);setTimeout(()=>h.remove(),8000);
+  }
+}
+env.onclick=function(){
+  if(env.classList.contains("open"))return;
+  au.play().catch(()=>{});            // the tap lets the browser play the song
+  env.classList.add("open");
+  document.getElementById("m").classList.add("done");
+  mus.classList.add("show");
+  setTimeout(()=>document.getElementById("letter").classList.add("show"),900);
+  setTimeout(()=>{hearts();setInterval(()=>hearts(2),450)},1200);
+};
+mus.onclick=()=>{
+  if(au.paused){au.play();mus.textContent="❚❚";mus.setAttribute("aria-label","Pause music")}
+  else{au.pause();mus.textContent="▶";mus.setAttribute("aria-label","Play music")}
+};
+</script>
+</body>
+</html>
